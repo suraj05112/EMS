@@ -2,17 +2,15 @@ import React from 'react'
 import Header from '../Others/Header'
 import CreateTask from '../Others/CreateTask'
 import AllTask from '../Others/AllTask'
- 
 
-const AdminDashboard = () => {
+const AdminDashboard = (props) => {
   return (
-    <div className='h-screen w-full p-7 ' >
-      <Header/>
-      <CreateTask/>
-      <AllTask/>
-
-     
+    <div className='h-screen w-full p-2'>
+      <Header changeuser={props.changeuser}/>
+     <CreateTask/>
+     <AllTask/>
     </div>
+   
   )
 }
 

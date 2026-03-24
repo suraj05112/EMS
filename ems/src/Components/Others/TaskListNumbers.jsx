@@ -1,24 +1,25 @@
 import React from 'react'
 
-const TaskListNumbers = () => {
+const TaskListNumbers = ({data}) => {
   return (
-    <div className='flex mt-10 justify-between gap-10  screen'>
-        <div className='   w-[45%] px-6 py-9  bg-red-400 rounded-2xl'>
-            <h1 className='text-3xl font-semibold'>1</h1>
-            <h3 className='text-2xl font-medium'>New Task</h3>
+    <div className='flex mt-5 justify-between gap-5 screen'>
+        <div className=' w-[45%] bg-[#6367FF] rounded-xl'>
+            <h2 className='text-2xl font-bold ml-2'>{data.taskNumbers.newTask}</h2>
+            <h3 className='text-2xl font-semibold ml-2'>New Task</h3>
         </div>
-         <div className='   w-[45%]   px-6 py-9 bg-blue-400 rounded-2xl'>
-            <h1 className='text-3xl font-semibold'>3</h1>
-            <h3 className='text-2xl font-medium'>Complete Task</h3>
+         <div className=' w-[45%] bg-[#8100D1] rounded-xl'>
+            <h2 className='text-2xl font-bold ml-2'>{data.taskNumbers.completed}</h2>
+            <h3 className='text-2xl font-semibold ml-2'>Complete</h3>
         </div>
-         <div className=' w-[45%]    px-6 py-9 bg-green-400 rounded-2xl'>
-            <h1 className='text-3xl font-semibold'>0</h1>
-            <h3 className='text-2xl font-medium'>Accept Task</h3>
+         <div className=' w-[45%] bg-[#963184] rounded-xl'>
+            <h2 className='text-2xl font-bold ml-2'>{data.taskNumbers.active}</h2>
+            <h3 className='text-2xl font-semibold ml-2'>Accepted</h3>
         </div>
-         <div className=' w-[45%]    px-6 py-9 bg-yellow-400 rounded-2xl'>
-            <h1 className='text-3xl font-semibold'>0</h1>
-            <h3 className='text-2xl font-medium'>Failed Task</h3>
+         <div className=' w-[45%] bg-[#2a8824] rounded-xl'>
+            <h2 className='text-2xl font-bold ml-2'>{data.taskNumbers.failed}</h2>
+            <h3 className='text-2xl font-semibold ml-2'>Failed</h3>
         </div>
+        
     </div>
   )
 }

@@ -3,9 +3,16 @@
 *{
  
   color:white;
+  /* background-color: black; */
 }
 body{
-  background-color:black;
+     /* background: linear-gradient(
+    to right,
+    #75829e,
+    #870965,
+    #9f4545) */
+    background-color: rgb(12, 12, 12);
+    
   
 }
 #tasklist::-webkit-scrollbar{

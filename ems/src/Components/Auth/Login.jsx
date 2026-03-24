@@ -1,40 +1,54 @@
-import React,{useState} from 'react'
+import React, { useState } from 'react'
 
-const Login = ({handleLogin}) => {
-   const [email, setEmail] = useState('')
-    const [password, setPassword] = useState('')
-  const submitHander=(e)=>{
-    e.preventDefault()
-     handleLogin(email,password)
-        setEmail("")
-        setPassword("")
+const Login = ({handlelogin}) => {
+    // console.log(handlelogin);
 
-  }
+    
+const [email, setEmail] = useState('')
+const [Password, setPassword] = useState('')
+    const submitHandler=(e)=>{
+        e.preventDefault()
+        handlelogin(email,Password)
+
+        // console.log("email is ",email);
+        // console.log("password is ",Password)
+        setEmail('')
+        setPassword('')
+    }
   return (
-    <div className=' flex h-screen  w-screen  h-100 items-center justify-center'>
-      <div className='border-2 border-emerald-600  h-70 w-100 flex items-center justify-center rounded-2xl'>
-        <form  
-         onSubmit={(e)=>{
-                submitHander(e)
+    <>
+    <div className='flex h-screen w-screen  items-center justify-center  '>
+        <div className='bg-[#1c1c1c] h-60 w-70 rounded-2xl border border-amber-50'>
+            <form   
+            onSubmit={(e)=>{
+                submitHandler(e)
             }}
-        className=' flex flex-col items-center justify-center'>
-          <input
-           value={email}
+             className= 'flex flex-col items-center justify-center gap-4'>
+                <h1 className='text-3xl'>Login Page</h1>
+                <input 
+                value={email}
                 onChange={(e)=>{
-                    setEmail(e.target.value)
+                setEmail(e.target.value)   
                 }}
-           required className=' outline-none  bg-transparent border-2 border-emerald-600 px-3 py-3 rounded-full text-xl placeholder:text-gray-400 ' type="email" placeholder='Enter email' /><br />
-          <input
-           value={password}
+                 required className='text-black outline-none bg-transparent border-[3px] rounded-full 
+                bg-gradient-to-r from-gray-500 to-gray-800  py-2 px-5   placeholder:text-white' type="email" placeholder=' Enter the email' />
+                <input
+                value={Password}
                 onChange={(e)=>{
-                    setPassword(e.target.value)
+                setPassword(e.target.value)
                 }}
-           required className= 'outline-none  bg-transparent border-2 border-emerald-600 px-3 py-3 rounded-full text-xl  placeholder:text-gray-400' type="Password" placeholder='Enter Password' /><br />
-          <button  className=' text-white outline-none  border-none bg-emerald-600 px-3  rounded-full text-2xl h-10   w-40 placeholder:text-gray-400' > Login</button>
-        </form>
+                 required className=' text-black outline-none bg-transparent border-[3px] rounded-full 
+                bg-gradient-to-r from-gray-500 to-gray-800 rounded-full py-2 px-5 placeholder:text-white' type="Password" placeholder='Enter the Password ' />
+                 <button className="bg-emerald-500 text-white 
+                rounded-full py-2 px-6 
+                shadow-[0_0_10px_#10b981] 
+                 hover:bg-emerald-600 transition">
+                 Submit </button>
 
-      </div>
+            </form>
+        </div>
     </div>
+    </>
   )
 }
 
